@@ -1,0 +1,835 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Quicksand',sans-serif;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at top,#ffd6e7 0%,#ffeaf3 35%,#fff5fa 100%);
+
+    position:relative;
+}
+
+/* Floating background circles */
+
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter:blur(15px);
+    z-index:-1;
+}
+
+body::before{
+    width:240px;
+    height:240px;
+    background:#ffc8de;
+    left:-80px;
+    top:-80px;
+}
+
+body::after{
+    width:220px;
+    height:220px;
+    background:#ffe2ef;
+    right:-60px;
+    bottom:-60px;
+}
+
+/* ---------- PAGES ---------- */
+
+.page{
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-between;
+
+    position:absolute;
+    inset:0;
+
+    transition:.5s;
+}
+
+.hidden{
+    display:none;
+}
+
+/* ---------- TITLE ---------- */
+
+.title{
+
+    margin-top:35px;
+
+    font-size:2rem;
+    color:#333;
+    font-weight:700;
+
+    text-align:center;
+
+}
+
+/* ---------- DOG ---------- */
+
+.dog{
+
+    position:absolute;
+
+    left:15px;
+    bottom:170px;
+
+}
+
+.dog img{
+
+    width:180px;
+
+    animation:float 3s ease-in-out infinite;
+
+    user-select:none;
+
+}
+
+/* ---------- SPEECH ---------- */
+
+.speech{
+
+    position:absolute;
+
+    bottom:360px;
+
+    left:50%;
+
+    transform:translateX(-15%);
+
+    background:white;
+
+    padding:18px 28px;
+
+    border-radius:40px;
+
+    border:3px solid #333;
+
+    font-size:1.3rem;
+
+    text-align:center;
+
+    font-weight:600;
+
+}
+
+.speech::after{
+    content:"";
+    position:absolute;
+
+    left:-12px;
+    bottom:35px;
+
+    width:24px;
+    height:24px;
+
+    background:white;
+
+    border-left:3px solid #333;
+    border-bottom:3px solid #333;
+
+    transform:rotate(45deg);
+}
+
+/* ---------- BUTTONS ---------- */
+
+.buttons{
+
+    margin-bottom:45px;
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+#yesBtn{
+
+    width:290px;
+    height:72px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:#ff6fa8;
+
+    color:white;
+
+    font-size:2rem;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:0 10px 25px rgba(255,105,180,.35);
+
+    transition:.2s;
+
+}
+
+#yesBtn:hover{
+
+    transform:scale(1.03);
+
+}
+
+#yesBtn:active{
+
+    transform:scale(.95);
+
+}
+
+#noBtn{
+
+    width:80px;
+    height:45px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#ececec;
+
+    font-size:1.1rem;
+
+    cursor:pointer;
+
+}
+
+/* ---------- WORDLE PAGE ---------- */
+
+#page2{
+
+    justify-content:center;
+
+    gap:30px;
+
+}
+
+.wordleTitle{
+
+    color:#333;
+
+    font-size:2rem;
+
+}
+
+.guessRow{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.letter{
+
+    width:50px;
+    height:50px;
+
+    border:2px solid #999;
+
+    border-radius:10px;
+
+    text-align:center;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    text-transform:uppercase;
+
+    outline:none;
+
+}
+
+#guessBtn{
+
+    width:180px;
+    height:55px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:#ff6fa8;
+
+    color:white;
+
+    font-size:1.3rem;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+#message{
+
+    font-size:1.2rem;
+
+    font-weight:bold;
+
+    color:#444;
+
+}
+
+/* ---------- ANIMATION ---------- */
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+}
+/* ===========================
+   WORDLE BOARD
+=========================== */
+
+.subtitle{
+    margin-top:-20px;
+    margin-bottom:25px;
+
+    color:#666;
+    font-size:1rem;
+    text-align:center;
+}
+
+#board{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,55px);
+
+    grid-template-rows:repeat(6,55px);
+
+    gap:8px;
+
+    justify-content:center;
+
+    margin-top:15px;
+
+}
+
+.tile{
+
+    width:55px;
+    height:55px;
+
+    border:2px solid #d3d6da;
+
+    border-radius:8px;
+
+    background:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:28px;
+    font-weight:bold;
+
+    text-transform:uppercase;
+
+    transition:.25s;
+
+}
+
+/* Current typing */
+
+.tile.active{
+
+    border:2px solid #888;
+
+}
+
+/* Colors */
+
+.tile.correct{
+
+    background:#6aaa64;
+
+    color:white;
+
+    border-color:#6aaa64;
+
+}
+
+.tile.present{
+
+    background:#c9b458;
+
+    color:white;
+
+    border-color:#c9b458;
+
+}
+
+.tile.absent{
+
+    background:#787c7e;
+
+    color:white;
+
+    border-color:#787c7e;
+
+}
+
+/* Flip animation */
+
+.tile.flip{
+
+    animation:flip .5s;
+}
+
+@keyframes flip{
+
+0%{
+
+transform:rotateX(0deg);
+
+}
+
+50%{
+
+transform:rotateX(90deg);
+
+}
+
+100%{
+
+transform:rotateX(0deg);
+
+}
+
+}
+
+/* ===========================
+   POPUPS
+=========================== */
+
+.popup{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:999;
+
+}
+
+.popup.hidden{
+
+    display:none;
+
+}
+
+.popupBox{
+
+    width:310px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+
+}
+
+.popupBox h2{
+
+    margin-bottom:15px;
+
+}
+
+.popupBox p{
+
+    line-height:1.5;
+
+    margin-bottom:20px;
+
+}
+
+.popupBox button{
+
+    width:170px;
+    height:48px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#ff6fa8;
+
+    color:white;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+}
+
+/* Mobile */
+
+@media(max-width:450px){
+
+#board{
+
+    grid-template-columns:repeat(5,48px);
+
+    grid-template-rows:repeat(6,48px);
+
+    gap:6px;
+
+}
+
+.tile{
+
+width:48px;
+height:48px;
+
+font-size:24px;
+
+}
+
+.wordleTitle{
+
+font-size:1.7rem;
+
+}
+
+}
+/* ===========================
+   LETTER PAGE
+=========================== */
+
+.letterTitle{
+
+    margin-top:40px;
+
+    color:#5a3b1c;
+
+    font-size:2rem;
+
+    text-align:center;
+
+}
+
+.letterClosed{
+
+    width:260px;
+    height:170px;
+
+    background:#d8b98c;
+
+    border:3px solid #8a6238;
+
+    border-radius:10px;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    box-shadow:0 12px 25px rgba(0,0,0,.25);
+
+    animation:floatLetter 2.5s ease-in-out infinite;
+
+    transition:.3s;
+
+}
+
+.letterClosed:hover{
+
+    transform:scale(1.03);
+
+}
+
+.seal{
+
+    width:60px;
+    height:60px;
+
+    border-radius:50%;
+
+    background:#b22222;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-size:26px;
+
+    margin-bottom:15px;
+
+    box-shadow:0 4px 10px rgba(0,0,0,.3);
+
+}
+
+.letterClosed p{
+
+    font-size:1.1rem;
+
+    font-weight:bold;
+
+    color:#4b3118;
+
+}
+
+/* Open paper */
+
+.letterPaper{
+
+    width:90%;
+    max-width:380px;
+
+    background:#f7e7c6;
+
+    border:3px solid #b38b5d;
+
+    border-radius:12px;
+
+    padding:25px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+
+    animation:openPaper .5s ease;
+
+}
+
+.letterPaper h2{
+
+    text-align:center;
+
+    color:#5b3b1c;
+
+    margin-bottom:20px;
+
+}
+
+.letterText{
+
+    color:#3d2a16;
+
+    line-height:1.8;
+
+    font-size:1rem;
+
+}
+
+#videoBtn{
+
+    margin-top:30px;
+
+    width:100%;
+    height:55px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:#ff6fa8;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+@keyframes floatLetter{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+}
+
+@keyframes openPaper{
+
+from{
+
+opacity:0;
+transform:scale(.8);
+
+}
+
+to{
+
+opacity:1;
+transform:scale(1);
+
+}
+
+}
+/* ===========================
+   WORDLE KEYBOARD
+=========================== */
+
+#keyboard{
+
+    margin-top:20px;
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+.keyRow{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:5px;
+
+}
+
+.key{
+
+    width:34px;
+    height:48px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#d3d6da;
+
+    color:#222;
+
+    font-weight:bold;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+    user-select:none;
+
+}
+
+.key:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.key:active{
+
+    transform:scale(.95);
+
+}
+
+.bigKey{
+
+    width:70px;
+
+    font-size:14px;
+
+}
+
+.key.correct{
+
+    background:#6aaa64;
+
+    color:white;
+
+}
+
+.key.present{
+
+    background:#c9b458;
+
+    color:white;
+
+}
+
+.key.absent{
+
+    background:#787c7e;
+
+    color:white;
+
+}
+
+/* Mobile */
+
+@media(max-width:450px){
+
+    .key{
+
+        width:30px;
+        height:45px;
+
+        font-size:14px;
+
+    }
+
+    .bigKey{
+
+        width:60px;
+
+        font-size:12px;
+
+    }
+
+}
